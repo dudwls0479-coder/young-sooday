@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>영수데이 (@young_sooday) | 체험단 거른 검증 DB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background-color: #F2F4F6;
+      color: #191F28;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen flex flex-col">
+    <!-- 상단 헤더: 브랜드 + 스레드 팔로우 + 1번 다크 오픈채팅방 배너 -->
+    <header class="bg-white px-4 pt-4 pb-3.5 border-b border-slate-200/80">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
+          <div class="min-w-0">
+            <h1 class="text-[15px] font-extrabold text-slate-900 tracking-tight truncate">
+              영수데이 검증 DB
+            </h1>
+            <p class="text-[11px] text-slate-400">@young_sooday · 업데이트 2026.12.14 03:01</p>
+          </div>
+        </div>
+
+        <!-- 상단 스레드 팔로우 버튼 -->
+        <a href="https://www.threads.net/@young_sooday" target="_blank" rel="noopener noreferrer"
+           class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">
+          <span>@스레드 팔로우</span>
+          <span>+</span>
+        </a>
+      </div>
+
+      <!-- 상단 1번 디자인 카카오 오픈채팅방 배너 -->
+      
+        <a href="https://open.kakao.com/o/gKHePl1i" target="_blank" rel="noopener noreferrer"
+           class="mt-3 flex items-center justify-between gap-3 bg-neutral-900 hover:bg-neutral-800 text-white rounded-2xl px-4 py-3 shadow-sm transition">
+          <div class="min-w-0">
+            <div class="text-[11px] text-neutral-400">스레드 미공개 특가 · 실시간 알림</div>
+            <div class="text-[13px] font-bold tracking-tight mt-0.5 truncate">카카오 오픈채팅방 바로가기</div>
+          </div>
+          <span class="shrink-0 px-3 py-1.5 rounded-full bg-[#FEE500] text-neutral-900 text-[11px] font-extrabold">
+            입장 →
+          </span>
+        </a>
+        
+    </header>
+
+    <!-- 상단 고정 검색바 & 빠른 번호 점프 칩 -->
+    <div class="sticky top-0 z-20 bg-white/95 backdrop-blur px-4 pt-3 pb-2.5 border-b border-slate-200/80 shadow-[0_1px_4px_rgba(0,0,0,0.03)]">
+      <div class="relative">
+        <input type="text" id="search-input" oninput="onSearch(this.value)"
+               placeholder="번호(예: 03) 또는 상품명 바로 찾기"
+               class="w-full bg-[#F2F4F6] rounded-xl pl-9 pr-8 py-2.5 text-[13px] text-slate-900 placeholder-slate-400 outline-none focus:ring-2 focus:ring-blue-500/30" />
+        <span class="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
+        <button id="btn-clear" onclick="clearSearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 text-sm px-1">×</button>
+      </div>
+
+      <!-- 빠른 번호 칩 -->
+      <div id="quick-nums" class="flex items-center gap-1.5 mt-2.5 overflow-x-auto no-scrollbar"></div>
+    </div>
+
+    <!-- 카테고리 필터 탭 -->
+    <div id="cat-tabs" class="px-4 py-2.5 flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+    <!-- 토스 초고밀도 가로 상품 리스트 -->
+    <main id="product-list" class="px-3.5 space-y-2 flex-1 pb-6"></main>
+
+    <!-- 하단 공정위 대가성 고지 -->
+    <footer class="px-4 py-6 text-center space-y-1.5">
+      <p class="text-[11px] text-slate-400 leading-relaxed">
+        이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </p>
+      <p class="text-[10px] text-slate-400">
+        가격과 품절 여부는 쿠팡 실시간 정책에 따라 변동될 수 있습니다.
+      </p>
+    </footer>
+  </div>
+
+  <!-- 단점 검증 메모 바텀시트 모달 -->
+  <div id="memo-modal" onclick="if(event.target===this) closeMemo()"
+       class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-3">
+    <div id="memo-modal-card" class="w-full max-w-md bg-white rounded-3xl p-5 space-y-3.5 shadow-2xl"></div>
+  </div>
+
+  <script>
+    const PRODUCTS = [{"num": "03", "name": "JuiJui 노래나오는 냉장고자석 NFC 회전 아크릴 뮤직박스 무드등 마그넷 9종 크리스마스 선물", "price": 51900, "category": "겨울 필수템", "memo": "실구매자 단점·가성비 기준 필터링 통과 상품", "conShort": "실구매자 단점·가성비 기준 필터링 통과", "image": "https://ads-partners.coupang.com/image1/1BBXFyFbXOdkNanQ1B0Ph1RnEj6nqRX2c2798Kiahm5-S84ge8PrkYyJRSLcivFmBNIF-maZpE4s0saHCWqswKiK28eZrWON2y0i6S5X5U7t_3hrQmBvKYceZaw2sVyy9BNujsQsLtuuF_6PDIIMq8qDedVSlsu2Qd1gbHBuTFcFjFQVWDcpx-T3rLv4YbCvOlBtRGz1xMsYgEUEM-ZEQ3xFME6Eg3579SRtUzK03byFYu-Mcvjv4FCwZuJVOUu_so3P0jyk2WoCvRfjJjIv9GinFuhi2FknHPByIO738hjewpdzR99m9GIToqb3dGLT1fT_bFB6bqzm1S3C2xOzNshyb6DmKM_U8lzmIj0XUv3c2dEkOrzyJjVY6HaqfjprsP5KcPfbxL1QuFz6YVO7sqiWS29LQDsWF2pcWW_zvPZo523BEdrsxqKUXIbzdnZ5r-v22YF4hiNtBjscsEgUnh34ARz1iA_I9-DQSuV_pYX0bGKfJEnRHntgFnwMDUNiaR1zAn3U_7MgBXIqk2I8KfuC_idrdXMFiyudAbLVc-GFXznf", "link": "https://link.coupang.com/a/jqSUT9OrYW", "date": "12.13"}, {"num": "02", "name": "JuiJui 노래나오는 냉장고자석 NFC 회전 아크릴 뮤직박스 무드등 마그넷 9종 크리스마스 선물", "price": 51900, "category": "겨울 필수템", "memo": "실구매자 단점·가성비 기준 필터링 통과 상품", "conShort": "실구매자 단점·가성비 기준 필터링 통과", "image": "https://ads-partners.coupang.com/image1/1BBXFyFbXOdkNanQ1B0Ph1RnEj6nqRX2c2798Kiahm5-S84ge8PrkYyJRSLcivFmBNIF-maZpE4s0saHCWqswKiK28eZrWON2y0i6S5X5U7t_3hrQmBvKYceZaw2sVyy9BNujsQsLtuuF_6PDIIMq8qDedVSlsu2Qd1gbHBuTFcFjFQVWDcpx-T3rLv4YbCvOlBtRGz1xMsYgEUEM-ZEQ3xFME6Eg3579SRtUzK03byFYu-Mcvjv4FCwZuJVOUu_so3P0jyk2WoCvRfjJjIv9GinFuhi2FknHPByIO738hjewpdzR99m9GIToqb3dGLT1fT_bFB6bqzm1S3C2xOzNshyb6DmKM_U8lzmIj0XUv3c2dEkOrzyJjVY6HaqfjprsP5KcPfbxL1QuFz6YVO7sqiWS29LQDsWF2pcWW_zvPZo523BEdrsxqKUXIbzdnZ5r-v22YF4hiNtBjscsEgUnh34ARz1iA_I9-DQSuV_pYX0bGKfJEnRHntgFnwMDUNiaR1zAn3U_7MgBXIqk2I8KfuC_idrdXMFiyudAbLVc-GFXznf", "link": "https://link.coupang.com/a/jqQWYBxoLA", "date": "12.13"}, {"num": "01", "name": "손일병 포켓형 핫팩 100g x 40p + 파우치 세트, 1세트", "price": 26000, "category": "겨울 필수템", "memo": "실구매자 단점·가성비 기준 필터링 통과 상품", "conShort": "실구매자 단점·가성비 기준 필터링 통과", "image": "https://ads-partners.coupang.com/image1/DPSdIAU1ZZCBUZ7_DHuY9LNC7E6pnvpnfM_IHGtvfuCOPUGVftnHgX57ksnifMLjweyWs0wNwXXDEXyWYitmH0mjFT5qZ2v8oW_C2I29dXR-6SXSjDzjqOWrRyIu_sblqOzwn9xtMN4w7A21eAe8LF0T7v84jZusFTeADLfLdEoX9ugUFN-IVvOTbHmU7WP1uIRggXCZSbHSLEOyvY2pnSzeFsbXh7GU3KfNCedmbb36uhJR0ydQOxvjkA_cfwQfm2Lvktnkukp3I58ezqIAwAGbm_g0QZUmmoPAbsptKuCS21WXVhum4rVis3PZkVyAAntSnKtUJCREB-97X5q4ca5WBKsVb6Rhrv-3vlf0ZDVH1-E3bOh8vfO14T6KmmAjg_6yaDWviechIQ43NqXqQ2AFY3jw9HuCDjDGB2t4Pu-gThBilIxsnI1lz6XNhbq2nV1lQOTYuNd4mUgQ1Vy5Z6z0XmpyCaJd-TTdlDxtGJ_IvBf5DWvkte2ukPOyu0rhfjJQgCi16KMv", "link": "https://link.coupang.com/a/jqO1lFC8Ye", "date": "12.13"}];
+    let currentCategory = "전체";
+    let searchQuery = "";
+
+    function fmtPrice(n) {
+      return Number(n || 0) > 0 ? Number(n).toLocaleString("ko-KR") + "원" : "링크에서 가격 확인";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getCategories() {
+      const set = new Set(["전체"]);
+      PRODUCTS.forEach(p => {
+        if (p.category) set.add(p.category);
+      });
+      return Array.from(set);
+    }
+
+    function getFiltered() {
+      const q = searchQuery.trim().toLowerCase().replace(/^#/, "");
+      return PRODUCTS.filter(p => {
+        const okCat = currentCategory === "전체" || p.category === currentCategory;
+        const okQ = !q ||
+          p.num.includes(q) ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.conShort.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+    }
+
+    function renderQuickNums() {
+      const box = document.getElementById("quick-nums");
+      if (!PRODUCTS.length) {
+        box.innerHTML = "";
+        return;
+      }
+      const chips = PRODUCTS.slice(0, 15).map(p => `
+        <button onclick="openMemo('${p.num}')"
+          class="px-2 py-0.5 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold shrink-0 transition">
+          #${p.num}
+        </button>
+      `).join("");
+      box.innerHTML = `<span class="text-[10px] font-bold text-slate-400 shrink-0 mr-0.5">빠른번호</span>` + chips;
+    }
+
+    function renderCategoryTabs() {
+      const box = document.getElementById("cat-tabs");
+      const cats = getCategories();
+      box.innerHTML = cats.map(c => `
+        <button onclick="setCategory('${escapeHtml(c)}')"
+          class="px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition ${
+            currentCategory === c
+              ? "bg-slate-900 text-white shadow-sm"
+              : "bg-white text-slate-600 hover:bg-slate-100"
+          }">
+          ${escapeHtml(c)}
+        </button>
+      `).join("");
+    }
+
+    function renderList() {
+      const box = document.getElementById("product-list");
+      const items = getFiltered();
+
+      if (!items.length) {
+        box.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center text-xs text-slate-500">
+            ${PRODUCTS.length ? "검색 결과가 없습니다." : "아직 등록된 검증 상품이 없습니다."}
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = items.map((p, idx) => {
+        const isLatest = idx === 0 && !searchQuery && currentCategory === "전체";
+        const thumb = p.image
+          ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy"
+                  class="w-14 h-14 rounded-xl object-cover bg-white border border-slate-100" />`
+          : `<div class="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-400">#${p.num}</div>`;
+
+        return `
+          <article class="bg-white rounded-2xl p-3 flex items-center gap-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-sm transition">
+            <div class="w-14 h-14 shrink-0 relative cursor-pointer" onclick="openMemo('${p.num}')">
+              ${thumb}
+              <span class="absolute -top-1.5 -left-1.5 px-1.5 py-0.5 rounded-md ${isLatest ? "bg-blue-600" : "bg-slate-800"} text-white text-[9px] font-extrabold shadow-sm">
+                #${p.num}
+              </span>
+            </div>
+
+            <div class="min-w-0 flex-1 cursor-pointer" onclick="openMemo('${p.num}')">
+              <div class="text-[13px] font-bold text-slate-900 truncate leading-snug">
+                ${escapeHtml(p.name)}
+              </div>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="text-[12px] font-extrabold text-blue-600">${fmtPrice(p.price)}</span>
+                <span class="text-[10px] text-slate-400">· ${escapeHtml(p.category)}</span>
+                ${p.date ? `<span class="text-[10px] text-slate-300">· ${p.date}</span>` : ""}
+              </div>
+              <div class="text-[11px] text-rose-600/90 font-medium mt-0.5 truncate">
+                단점: ${escapeHtml(p.conShort)}
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1 shrink-0">
+              <a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer"
+                 class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold text-center transition">
+                보기
+              </a>
+              <button onclick="openMemo('${p.num}')"
+                      class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-semibold transition">
+                단점
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openMemo(num) {
+      const p = PRODUCTS.find(x => x.num === num);
+      if (!p) return;
+      const card = document.getElementById("memo-modal-card");
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <span class="text-[11px] font-extrabold text-blue-600">#${p.num} · ${escapeHtml(p.category)} 검증 메모</span>
+            <h3 class="text-[15px] font-extrabold text-slate-900 mt-0.5 leading-snug">${escapeHtml(p.name)}</h3>
+            <div class="text-sm font-extrabold text-slate-900 mt-1">${fmtPrice(p.price)}</div>
+          </div>
+          <button onclick="closeMemo()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-base font-bold shrink-0">×</button>
+        </div>
+
+        <div class="bg-[#F2F4F6] rounded-2xl p-3.5 text-xs text-slate-700 leading-relaxed whitespace-pre-line max-h-60 overflow-y-auto">
+          ${escapeHtml(p.memo)}
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="closeMemo()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            닫기
+          </button>
+          <a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer"
+             class="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold text-center">
+            쿠팡에서 확인 →
+          </a>
+        </div>
+      `;
+      document.getElementById("memo-modal").classList.remove("hidden");
+    }
+
+    function closeMemo() {
+      document.getElementById("memo-modal").classList.add("hidden");
+    }
+
+    function onSearch(val) {
+      searchQuery = val || "";
+      document.getElementById("btn-clear").classList.toggle("hidden", !searchQuery);
+      renderList();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      onSearch("");
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      renderCategoryTabs();
+      renderList();
+    }
+
+    renderQuickNums();
+    renderCategoryTabs();
+    renderList();
+  </script>
+</body>
+</html>
