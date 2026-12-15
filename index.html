@@ -17,7 +17,6 @@
 </head>
 <body class="min-h-screen">
   <div class="max-w-md mx-auto min-h-screen flex flex-col">
-    <!-- 상단 헤더: 브랜드 + 스레드 팔로우 + 1번 다크 오픈채팅방 배너 -->
     <header class="bg-white px-4 pt-4 pb-3.5 border-b border-slate-200/80">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
@@ -26,11 +25,10 @@
             <h1 class="text-[15px] font-extrabold text-slate-900 tracking-tight truncate">
               영수데이 검증 DB
             </h1>
-            <p class="text-[11px] text-slate-400">@young_sooday · 업데이트 2026.12.14 03:01</p>
+            <p class="text-[11px] text-slate-400">@young_sooday · 업데이트 2026.12.16 01:21</p>
           </div>
         </div>
 
-        <!-- 상단 스레드 팔로우 버튼 -->
         <a href="https://www.threads.net/@young_sooday" target="_blank" rel="noopener noreferrer"
            class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">
           <span>@스레드 팔로우</span>
@@ -38,7 +36,6 @@
         </a>
       </div>
 
-      <!-- 상단 1번 디자인 카카오 오픈채팅방 배너 -->
       
         <a href="https://open.kakao.com/o/gKHePl1i" target="_blank" rel="noopener noreferrer"
            class="mt-3 flex items-center justify-between gap-3 bg-neutral-900 hover:bg-neutral-800 text-white rounded-2xl px-4 py-3 shadow-sm transition">
@@ -53,7 +50,6 @@
         
     </header>
 
-    <!-- 상단 고정 검색바 & 빠른 번호 점프 칩 -->
     <div class="sticky top-0 z-20 bg-white/95 backdrop-blur px-4 pt-3 pb-2.5 border-b border-slate-200/80 shadow-[0_1px_4px_rgba(0,0,0,0.03)]">
       <div class="relative">
         <input type="text" id="search-input" oninput="onSearch(this.value)"
@@ -63,17 +59,13 @@
         <button id="btn-clear" onclick="clearSearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 text-sm px-1">×</button>
       </div>
 
-      <!-- 빠른 번호 칩 -->
       <div id="quick-nums" class="flex items-center gap-1.5 mt-2.5 overflow-x-auto no-scrollbar"></div>
     </div>
 
-    <!-- 카테고리 필터 탭 -->
     <div id="cat-tabs" class="px-4 py-2.5 flex gap-1.5 overflow-x-auto no-scrollbar"></div>
 
-    <!-- 토스 초고밀도 가로 상품 리스트 -->
     <main id="product-list" class="px-3.5 space-y-2 flex-1 pb-6"></main>
 
-    <!-- 하단 공정위 대가성 고지 -->
     <footer class="px-4 py-6 text-center space-y-1.5">
       <p class="text-[11px] text-slate-400 leading-relaxed">
         이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
@@ -84,14 +76,13 @@
     </footer>
   </div>
 
-  <!-- 단점 검증 메모 바텀시트 모달 -->
   <div id="memo-modal" onclick="if(event.target===this) closeMemo()"
        class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-3">
     <div id="memo-modal-card" class="w-full max-w-md bg-white rounded-3xl p-5 space-y-3.5 shadow-2xl"></div>
   </div>
 
   <script>
-    const PRODUCTS = [{"num": "03", "name": "JuiJui 노래나오는 냉장고자석 NFC 회전 아크릴 뮤직박스 무드등 마그넷 9종 크리스마스 선물", "price": 51900, "category": "겨울 필수템", "memo": "실구매자 단점·가성비 기준 필터링 통과 상품", "conShort": "실구매자 단점·가성비 기준 필터링 통과", "image": "https://ads-partners.coupang.com/image1/1BBXFyFbXOdkNanQ1B0Ph1RnEj6nqRX2c2798Kiahm5-S84ge8PrkYyJRSLcivFmBNIF-maZpE4s0saHCWqswKiK28eZrWON2y0i6S5X5U7t_3hrQmBvKYceZaw2sVyy9BNujsQsLtuuF_6PDIIMq8qDedVSlsu2Qd1gbHBuTFcFjFQVWDcpx-T3rLv4YbCvOlBtRGz1xMsYgEUEM-ZEQ3xFME6Eg3579SRtUzK03byFYu-Mcvjv4FCwZuJVOUu_so3P0jyk2WoCvRfjJjIv9GinFuhi2FknHPByIO738hjewpdzR99m9GIToqb3dGLT1fT_bFB6bqzm1S3C2xOzNshyb6DmKM_U8lzmIj0XUv3c2dEkOrzyJjVY6HaqfjprsP5KcPfbxL1QuFz6YVO7sqiWS29LQDsWF2pcWW_zvPZo523BEdrsxqKUXIbzdnZ5r-v22YF4hiNtBjscsEgUnh34ARz1iA_I9-DQSuV_pYX0bGKfJEnRHntgFnwMDUNiaR1zAn3U_7MgBXIqk2I8KfuC_idrdXMFiyudAbLVc-GFXznf", "link": "https://link.coupang.com/a/jqSUT9OrYW", "date": "12.13"}, {"num": "02", "name": "JuiJui 노래나오는 냉장고자석 NFC 회전 아크릴 뮤직박스 무드등 마그넷 9종 크리스마스 선물", "price": 51900, "category": "겨울 필수템", "memo": "실구매자 단점·가성비 기준 필터링 통과 상품", "conShort": "실구매자 단점·가성비 기준 필터링 통과", "image": "https://ads-partners.coupang.com/image1/1BBXFyFbXOdkNanQ1B0Ph1RnEj6nqRX2c2798Kiahm5-S84ge8PrkYyJRSLcivFmBNIF-maZpE4s0saHCWqswKiK28eZrWON2y0i6S5X5U7t_3hrQmBvKYceZaw2sVyy9BNujsQsLtuuF_6PDIIMq8qDedVSlsu2Qd1gbHBuTFcFjFQVWDcpx-T3rLv4YbCvOlBtRGz1xMsYgEUEM-ZEQ3xFME6Eg3579SRtUzK03byFYu-Mcvjv4FCwZuJVOUu_so3P0jyk2WoCvRfjJjIv9GinFuhi2FknHPByIO738hjewpdzR99m9GIToqb3dGLT1fT_bFB6bqzm1S3C2xOzNshyb6DmKM_U8lzmIj0XUv3c2dEkOrzyJjVY6HaqfjprsP5KcPfbxL1QuFz6YVO7sqiWS29LQDsWF2pcWW_zvPZo523BEdrsxqKUXIbzdnZ5r-v22YF4hiNtBjscsEgUnh34ARz1iA_I9-DQSuV_pYX0bGKfJEnRHntgFnwMDUNiaR1zAn3U_7MgBXIqk2I8KfuC_idrdXMFiyudAbLVc-GFXznf", "link": "https://link.coupang.com/a/jqQWYBxoLA", "date": "12.13"}, {"num": "01", "name": "손일병 포켓형 핫팩 100g x 40p + 파우치 세트, 1세트", "price": 26000, "category": "겨울 필수템", "memo": "실구매자 단점·가성비 기준 필터링 통과 상품", "conShort": "실구매자 단점·가성비 기준 필터링 통과", "image": "https://ads-partners.coupang.com/image1/DPSdIAU1ZZCBUZ7_DHuY9LNC7E6pnvpnfM_IHGtvfuCOPUGVftnHgX57ksnifMLjweyWs0wNwXXDEXyWYitmH0mjFT5qZ2v8oW_C2I29dXR-6SXSjDzjqOWrRyIu_sblqOzwn9xtMN4w7A21eAe8LF0T7v84jZusFTeADLfLdEoX9ugUFN-IVvOTbHmU7WP1uIRggXCZSbHSLEOyvY2pnSzeFsbXh7GU3KfNCedmbb36uhJR0ydQOxvjkA_cfwQfm2Lvktnkukp3I58ezqIAwAGbm_g0QZUmmoPAbsptKuCS21WXVhum4rVis3PZkVyAAntSnKtUJCREB-97X5q4ca5WBKsVb6Rhrv-3vlf0ZDVH1-E3bOh8vfO14T6KmmAjg_6yaDWviechIQ43NqXqQ2AFY3jw9HuCDjDGB2t4Pu-gThBilIxsnI1lz6XNhbq2nV1lQOTYuNd4mUgQ1Vy5Z6z0XmpyCaJd-TTdlDxtGJ_IvBf5DWvkte2ukPOyu0rhfjJQgCi16KMv", "link": "https://link.coupang.com/a/jqO1lFC8Ye", "date": "12.13"}];
+    const PRODUCTS = [{"num": "06", "name": "스카치브라이트 3M 버블버블 일회용 롤 수세미", "price": 13860, "category": "오늘의 골드박스", "memo": "단점: 주방용품 저가형 제품은 마감이나 내구성 편차가 있다는 후기가 많음\n고르는 기준: 실구매자 평점이 안정적이고 교환·AS가 편한 모델 위주로 선택", "conShort": "주방용품 저가형 제품은 마감이나 내구성 편차가 있다는 후기가 많음", "image": "https://image6.coupangcdn.com/image/retail/images/e2856773-2219-42fa-8b52-76dd484e70267605181538922403064.png", "link": "https://link.coupang.com/a/jvkT4ndWUK", "date": "12.15"}, {"num": "05", "name": "비비라이크 가열식 가습기 대용량 저소음 가정용 복합식 초음파 가습기 4.68L", "price": 60650, "category": "겨울 필수템", "memo": "단점: 가열식 가습기 저가형 제품은 마감이나 내구성 편차가 있다는 후기가 많음\n고르는 기준: 실구매자 평점이 안정적이고 교환·AS가 편한 모델 위주로 선택", "conShort": "가열식 가습기 저가형 제품은 마감이나 내구성 편차가 있다는 후기가 많음", "image": "https://ads-partners.coupang.com/image1/tlZe3aaC1tF24omNtgX_b70QRyA9KEbYnDhTP5VObcynoUiZk8IyLJW2X-7fIUNfj7SYTwa7qCpr7rNJkaLpNHfW2Xn3lunWFSVyJUhnrdrL0csbskfQZMo0fipJyKkYJXbM7BjMxq56lWiHQv1eVBsS_vf0yMwoLPuCVnxIVGT0ftdR_m47Rp-t2J8k6gjkM38p97rijJTFJWoUZTvbHI9zkSAY4EceT1A6JYPijTgTTTafWlBbtwGonpj-7EpXawlHGW5QlE3y0-17uBt8MbVV62BtmR32a-o4LtxwUL13y4DKQQyVf7fcrsnEewuotdLWOkU1MWJq_iX45z9gRjSSA2x_JgU8DrLHS4mm9GFmP46AzI2XM2CfMHmdvkF66Trvt3_d8Hi0DkBw9qqaZWsOSgBWXjdud1iXNQFqa36hwCqRZS2mlX5mFjqlimpHYSgMSE3hsFyXtL5M8BLVXNahWfgBHQ0aIvKVuVIaZjIFWoBRFDJD9M5_lWJj_W0ogNinyELo-0-SyHR3pSb9jVqJEcIPZq-Z6EhcboULvguyp-g=", "link": "https://link.coupang.com/a/juZnd5SBuS", "date": "12.15"}, {"num": "04", "name": "SNRD 털부츠 겨울신발 여성 패딩부츠 방한화 SN512", "price": 27900, "category": "겨울 방한템", "memo": "단점: 겨울 방한화 저가형 제품은 마감이나 내구성 편차가 있다는 후기가 많음\n고르는 기준: 실구매자 평점이 안정적이고 교환·AS가 편한 모델 위주로 선택", "conShort": "겨울 방한화 저가형 제품은 마감이나 내구성 편차가 있다는 후기가 많음", "image": "https://ads-partners.coupang.com/image1/SYboG9brz8WUqA-rSbOlJ2eyA1_echGDjSmwk0BSedVnRD9A7bxeOyUg3Q9sdIi-LjuzfHuq2wHgabtpb3WsQSvSdHdrGsXByd7HUj1TJ3COIiTK2PLDCBoXaW-M0VvyY_Gp6m_Ak0QXy9cCwpQyVeVfGzGglOxf6SicVcc4XXRCJS6yVjUmZAAJ2iXrrjZdBIt7oJAGLr-a1idaq4q-uM5Il89Qa80n5x1nELBFNu7elD4e2cto2AZzxRWzNsxglQHTTpSICOz93vOkSD5gyXKukNZe_xpYeeN2NgO04uJBZ17IaKEJzAQN0Z7M1mw9WjXEEa5Y_wWsq_0Kbi_1h3SBCdWn_2Lz51t09SZa2TS__ANRcNk7wqYOqSSBOGNdMx5xWMIxNw8xKE1lPFmsMAJPfHcWpsZTdJEsAtOMoprIL1bKCVgJZJPN4lms5lVWrmZBqjC6I35LVpc6iROehVpCxh3i3IOflTvENH3LA4qx4BWB9Q0fhD6R9aKJx542VVtQfC4ZR0fwMYw5PiYOba5-nKjsZ59s0bO5hDy3iKpEIFI=", "link": "https://link.coupang.com/a/jtJrFSY6y4", "date": "12.14"}, {"num": "03", "name": "JuiJui 노래나오는 냉장고자석 NFC 회전 아크릴 뮤직박스 무드등 마그넷 9종 크리스마스 선물", "price": 51900, "category": "겨울 필수템", "memo": "실구매자 후기 및 스펙 검증 완료 상품", "conShort": "실구매자 후기 및 스펙 검증 완료", "image": "https://ads-partners.coupang.com/image1/1BBXFyFbXOdkNanQ1B0Ph1RnEj6nqRX2c2798Kiahm5-S84ge8PrkYyJRSLcivFmBNIF-maZpE4s0saHCWqswKiK28eZrWON2y0i6S5X5U7t_3hrQmBvKYceZaw2sVyy9BNujsQsLtuuF_6PDIIMq8qDedVSlsu2Qd1gbHBuTFcFjFQVWDcpx-T3rLv4YbCvOlBtRGz1xMsYgEUEM-ZEQ3xFME6Eg3579SRtUzK03byFYu-Mcvjv4FCwZuJVOUu_so3P0jyk2WoCvRfjJjIv9GinFuhi2FknHPByIO738hjewpdzR99m9GIToqb3dGLT1fT_bFB6bqzm1S3C2xOzNshyb6DmKM_U8lzmIj0XUv3c2dEkOrzyJjVY6HaqfjprsP5KcPfbxL1QuFz6YVO7sqiWS29LQDsWF2pcWW_zvPZo523BEdrsxqKUXIbzdnZ5r-v22YF4hiNtBjscsEgUnh34ARz1iA_I9-DQSuV_pYX0bGKfJEnRHntgFnwMDUNiaR1zAn3U_7MgBXIqk2I8KfuC_idrdXMFiyudAbLVc-GFXznf", "link": "https://link.coupang.com/a/jqSUT9OrYW", "date": "12.13"}, {"num": "02", "name": "JuiJui 노래나오는 냉장고자석 NFC 회전 아크릴 뮤직박스 무드등 마그넷 9종 크리스마스 선물", "price": 51900, "category": "겨울 필수템", "memo": "실구매자 후기 및 스펙 검증 완료 상품", "conShort": "실구매자 후기 및 스펙 검증 완료", "image": "https://ads-partners.coupang.com/image1/1BBXFyFbXOdkNanQ1B0Ph1RnEj6nqRX2c2798Kiahm5-S84ge8PrkYyJRSLcivFmBNIF-maZpE4s0saHCWqswKiK28eZrWON2y0i6S5X5U7t_3hrQmBvKYceZaw2sVyy9BNujsQsLtuuF_6PDIIMq8qDedVSlsu2Qd1gbHBuTFcFjFQVWDcpx-T3rLv4YbCvOlBtRGz1xMsYgEUEM-ZEQ3xFME6Eg3579SRtUzK03byFYu-Mcvjv4FCwZuJVOUu_so3P0jyk2WoCvRfjJjIv9GinFuhi2FknHPByIO738hjewpdzR99m9GIToqb3dGLT1fT_bFB6bqzm1S3C2xOzNshyb6DmKM_U8lzmIj0XUv3c2dEkOrzyJjVY6HaqfjprsP5KcPfbxL1QuFz6YVO7sqiWS29LQDsWF2pcWW_zvPZo523BEdrsxqKUXIbzdnZ5r-v22YF4hiNtBjscsEgUnh34ARz1iA_I9-DQSuV_pYX0bGKfJEnRHntgFnwMDUNiaR1zAn3U_7MgBXIqk2I8KfuC_idrdXMFiyudAbLVc-GFXznf", "link": "https://link.coupang.com/a/jqQWYBxoLA", "date": "12.13"}, {"num": "01", "name": "손일병 포켓형 핫팩 100g x 40p + 파우치 세트, 1세트", "price": 26000, "category": "겨울 필수템", "memo": "실구매자 후기 및 스펙 검증 완료 상품", "conShort": "실구매자 후기 및 스펙 검증 완료", "image": "https://ads-partners.coupang.com/image1/DPSdIAU1ZZCBUZ7_DHuY9LNC7E6pnvpnfM_IHGtvfuCOPUGVftnHgX57ksnifMLjweyWs0wNwXXDEXyWYitmH0mjFT5qZ2v8oW_C2I29dXR-6SXSjDzjqOWrRyIu_sblqOzwn9xtMN4w7A21eAe8LF0T7v84jZusFTeADLfLdEoX9ugUFN-IVvOTbHmU7WP1uIRggXCZSbHSLEOyvY2pnSzeFsbXh7GU3KfNCedmbb36uhJR0ydQOxvjkA_cfwQfm2Lvktnkukp3I58ezqIAwAGbm_g0QZUmmoPAbsptKuCS21WXVhum4rVis3PZkVyAAntSnKtUJCREB-97X5q4ca5WBKsVb6Rhrv-3vlf0ZDVH1-E3bOh8vfO14T6KmmAjg_6yaDWviechIQ43NqXqQ2AFY3jw9HuCDjDGB2t4Pu-gThBilIxsnI1lz6XNhbq2nV1lQOTYuNd4mUgQ1Vy5Z6z0XmpyCaJd-TTdlDxtGJ_IvBf5DWvkte2ukPOyu0rhfjJQgCi16KMv", "link": "https://link.coupang.com/a/jqO1lFC8Ye", "date": "12.13"}];
     let currentCategory = "전체";
     let searchQuery = "";
 
@@ -197,7 +188,7 @@
                 ${p.date ? `<span class="text-[10px] text-slate-300">· ${p.date}</span>` : ""}
               </div>
               <div class="text-[11px] text-rose-600/90 font-medium mt-0.5 truncate">
-                단점: ${escapeHtml(p.conShort)}
+                체크: ${escapeHtml(p.conShort)}
               </div>
             </div>
 
@@ -208,7 +199,7 @@
               </a>
               <button onclick="openMemo('${p.num}')"
                       class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-semibold transition">
-                단점
+                메모
               </button>
             </div>
           </article>
